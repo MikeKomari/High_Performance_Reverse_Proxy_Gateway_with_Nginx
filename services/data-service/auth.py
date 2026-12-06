@@ -1,8 +1,13 @@
+import os
+
 from jose import jwt, JWTError
 from fastapi import HTTPException, Depends
 from fastapi.security import HTTPBearer
 
-JWT_SECRET = "dfa54d0308f8cfd2d051978c241a00d3bee6e1b1d89dcae45416a9cd32b0dbb8"
+# Secret comes from the environment (see .env.example). Never hard-code it.
+JWT_SECRET = os.environ.get("JWT_SECRET")
+if not JWT_SECRET:
+    raise RuntimeError("JWT_SECRET is not set. Copy .env.example to .env and set it.")
 ALGORITHM = "HS256"
 
 security = HTTPBearer()

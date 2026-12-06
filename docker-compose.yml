@@ -21,6 +21,7 @@ services:
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@localhost:6543/auth_service_nginx?schema=public
       - SERVICE_VERSION=blue
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in .env}
       - PORT=3000
     volumes:
       - ./services/auth-service/src:/app/src
@@ -33,6 +34,7 @@ services:
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@localhost:6543/auth_service_nginx?schema=public
       - SERVICE_VERSION=green
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in .env}
       - PORT=3000
     volumes:
       - ./services/auth-service/src:/app/src
@@ -42,6 +44,8 @@ services:
     image: python:3.11-slim
     container_name: data_api
     working_dir: /app
+    environment:
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in .env}
     volumes:
       - ./services/data-service:/app
     command:
